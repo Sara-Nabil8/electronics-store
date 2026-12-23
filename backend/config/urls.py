@@ -14,7 +14,8 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from accounts.views import MeView
+
+from accounts.views import MeView, RegisterView
 from django.contrib import admin
 from django.urls import path
 from rest_framework_simplejwt.views import (
@@ -26,5 +27,6 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/auth/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
     path("api/auth/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
-    path('api/auth/me/', MeView.as_view(), name='me'),
+    path("api/auth/register/", RegisterView.as_view(), name="register"),
+    path("api/auth/me/", MeView.as_view(), name="me"),
 ]
